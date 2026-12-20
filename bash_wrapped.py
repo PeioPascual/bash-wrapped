@@ -9,7 +9,8 @@ FILENAME = f"{os.getenv("HOME")}/.bash_history"
 def main (**kwargs):
     path = kwargs.get("p", None) if kwargs.get("p", None) else FILENAME
     mode = kwargs.get("m", None).lower() if kwargs.get("m", None) else "s"
-    reverse = bool(kwargs.get("r", False)) if kwargs.get("r", None) else False
+    reverse = bool(kwargs.get("r", False)) if kwargs.get("r", False) else False
+    N = int(kwargs.get("n", -1)) if int(kwargs.get("n", -1)) > 0 else 20
 
     file = open(path, "r", errors="replace")
     lines = file.read().split("\n")
@@ -31,9 +32,12 @@ def main (**kwargs):
             dict[line] = 1
 
     list = sorted(dict.items(), key=itemgetter(1), reverse=reverse)
-    for item in list:
-        print(item)
+    length = len(list[-N:]) if not reverse else len(list) - len(list[-N:])
+    sum_comm = sum([element[1] for element in list])
+    for i, element in enumerate(list[-N:]):
+        print(length - i if not reverse else length + i + 1, element, round(100 * element[1] / sum_comm, 2), "%")
 
+    print(f"\nTotal commands: {sum_comm}")
     file.close()
 
 
