@@ -4,11 +4,9 @@ import os
 import sys
 from operator import itemgetter
 
-FILENAME = f"{os.getenv("HOME")}/.bash_history"
-
 def main (**kwargs):
     file = None
-    path = kwargs.get("p", None) if kwargs.get("p", None) else FILENAME
+    path = kwargs.get("p", None) if kwargs.get("p", None) else os.getenv("HISTFILE")
     mode = kwargs.get("m", None).lower() if kwargs.get("m", None) else "s"
     reverse = bool(kwargs.get("r", False)) if kwargs.get("r", False) else False
     N = int(kwargs.get("n", -1)) if int(kwargs.get("n", -1)) > 0 else 20
