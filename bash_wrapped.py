@@ -22,6 +22,7 @@ def main (**kwargs):
             line = line.split(" ")[0]
         elif mode != "a":
             print("Unrecognised mode, exiting.")
+            file.close()
             exit(1)
 
         if line in dict.keys():
@@ -37,4 +38,4 @@ def main (**kwargs):
 
 
 if __name__ == "__main__":
-    main(**dict(arg.split('=', 1) for arg in sys.argv[1:]))
+    main(**dict(arg.split("=", 1) for arg in sys.argv[1:]))
