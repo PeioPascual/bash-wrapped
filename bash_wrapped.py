@@ -34,7 +34,7 @@ def main (**kwargs):
 
         list = sorted(dict.items(), key=itemgetter(1), reverse=reverse)
         length = len(list[-N:]) if not reverse else len(list) - len(list[-N:])
-        sum_comm = sum([element[1] for element in list])
+        sum_comm = sum(dict.values())
         for i, element in enumerate(list[-N:]):
             print(length - i if not reverse else length + i + 1, element, round(100 * element[1] / sum_comm, 2), "%")
 
