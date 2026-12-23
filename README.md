@@ -9,6 +9,8 @@ $ ./bash_wrapped.py m=a  # Default: 's'. 'a' considers entire commands,
 $			# while 's' only considers the first word
 $ ./bash_wrapped.py r=True  # Default: 'False'. Shows the least ranked items
 $ ./bash_wrapped.py n=500  # Default: 20. Number of rows to show
+$ ./bash_wrapped.py f=substring  # Default: "". Filters out commands that don't
+$				# contain the substring
 ```
 Combining arguments is allowed.
 
